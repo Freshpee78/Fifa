@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fifa World Cup 2026 Ticket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pitch: #0B3D2E;
+    --pitch-deep: #07271D;
+    --turf: #5FB97A;
+    --chalk: #F6F3EC;
+    --gold: #D9A648;
+    --stub-red: #C1453B;
+    --ink: #122019;
+    --paper: #FFFFFF;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:var(--chalk);
+    line-height:1.6;
+  }
+
+  h1,h2,h3{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    line-height:1.05;
+  }
+
+  .mono{ font-family:'Space Mono', monospace; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:1.5rem 6%;
+    background:var(--pitch-deep);
+    color:var(--chalk);
+    position:sticky;
+    top:0;
+    z-index:50;
+  }
+  nav .brand{
+    font-family:'Anton', sans-serif;
+    font-size:1.2rem;
+    letter-spacing:0.08em;
+  }
+  nav .brand span{ color:var(--gold); }
+  nav .links{ display:flex; gap:2rem; font-size:0.9rem; font-weight:500; }
+  nav .links a{ opacity:0.85; transition:opacity .2s; }
+  nav .links a:hover{ opacity:1; color:var(--turf); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(160deg, var(--pitch) 0%, var(--pitch-deep) 100%);
+    color:var(--chalk);
+    padding:5rem 6% 6rem;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:3rem;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 64px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 64px);
+    pointer-events:none;
+  }
+  .hero-text{ position:relative; z-index:2; }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.8rem;
+    letter-spacing:0.2em;
+    color:var(--turf);
+    margin-bottom:1rem;
+    display:block;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5.5vw, 4rem);
+    margin-bottom:1.2rem;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--gold);
+  }
+  .hero p{
+    font-size:1.05rem;
+    max-width:34ch;
+    opacity:0.9;
+    margin-bottom:2rem;
+  }
+  .btn-row{ display:flex; gap:1rem; flex-wrap:wrap; }
+  .btn{
+    display:inline-block;
+    padding:0.85rem 1.6rem;
+    font-weight:600;
+    font-size:0.95rem;
+    border-radius:2px;
+    transition:transform .15s ease, background .2s ease;
+  }
+  .btn-primary{ background:var(--gold); color:var(--pitch-deep); }
+  .btn-primary:hover{ background:#e8b75c; transform:translateY(-2px); }
+  .btn-ghost{ border:1.5px solid var(--turf); color:var(--chalk); }
+  .btn-ghost:hover{ background:rgba(95,185,122,0.12); transform:translateY(-2px); }
+
+  /* ---------- TICKET STUB (signature element) ---------- */
+  .stub-wrap{
+    position:relative;
+    z-index:2;
+    display:flex;
+    justify-content:center;
+  }
+  .stub{
+    background:var(--paper);
+    color:var(--ink);
+    width:100%;
+    max-width:380px;
+    border-radius:6px;
+    display:grid;
+    grid-template-columns:1fr 30%;
+    box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);
+    transform:rotate(-3deg);
+    transition:transform .3s ease;
+  }
+  .stub:hover{ transform:rotate(0deg) translateY(-4px); }
+  .stub-main{ padding:1.4rem 1.2rem; position:relative; }
+  .stub-main .title{
+    font-family:'Anton', sans-serif;
+    font-size:1.1rem;
+    color:var(--pitch);
+    margin-bottom:0.6rem;
+  }
+  .stub-row{
+    display:flex;
+    justify-content:space-between;
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:#666;
+    border-top:1px dashed #ccc;
+    padding:0.45rem 0;
+  }
+  .stub-row span:last-child{ color:var(--ink); font-weight:700; }
+  .stamp{
+    position:absolute;
+    top:0.9rem;
+    right:0.9rem;
+    border:2px solid var(--stub-red);
+    color:var(--stub-red);
+    font-family:'Space Mono', monospace;
+    font-size:0.65rem;
+    font-weight:700;
+    letter-spacing:0.15em;
+    padding:0.2rem 0.5rem;
+    transform:rotate(8deg);
+    border-radius:3px;
+  }
+  .stub-perf{
+    border-left:2px dashed #ddd;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .stub-perf .barcode{
+    writing-mode:vertical-rl;
+    background:repeating-linear-gradient(90deg,#000 0 2px, transparent 2px 4px, #000 4px 5px, transparent 5px 9px);
+    width:14px;
+    height:120px;
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding:5rem 6%; }
+  .section-head{ max-width:560px; margin-bottom:3rem; }
+  .section-head .eyebrow{ color:var(--stub-red); }
+  .section-head h2{ font-size:clamp(1.8rem, 4vw, 2.6rem); color:var(--pitch); margin-bottom:0.8rem; }
+  .section-head p{ color:#4a5950; font-size:1rem; }
+
+  /* ---------- MATCH CARDS ---------- */
+  .matches{ background:var(--paper); }
+  .match-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:1.8rem;
+  }
+  .match-card{
+    border:1px solid #e3ddd0;
+    border-radius:8px;
+    overflow:hidden;
+    background:var(--chalk);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .match-card:hover{ transform:translateY(-5px); box-shadow:0 12px 28px -10px rgba(11,61,46,0.25); }
+  .match-card .stage{
+    background:var(--pitch);
+    color:var(--chalk);
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    padding:0.6rem 1.2rem;
+  }
+  .match-card .body{ padding:1.4rem 1.2rem; }
+  .match-card h3{ font-size:1.3rem; color:var(--ink); margin-bottom:0.3rem; }
+  .match-card .venue{ font-size:0.9rem; color:#6b7d72; margin-bottom:1rem; }
+  .match-card .meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px dashed #d6cfc0;
+    padding-top:0.9rem;
+  }
+  .match-card .category{ font-family:'Space Mono', monospace; font-size:0.8rem; color:var(--pitch); font-weight:700; }
+  .match-card .ask{
+    font-size:0.85rem;
+    font-weight:600;
+    color:var(--stub-red);
+    border:1.5px solid var(--stub-red);
+    padding:0.45rem 0.9rem;
+    border-radius:3px;
+    transition:background .2s ease, color .2s ease;
+  }
+  .match-card .ask:hover{ background:var(--stub-red); color:var(--paper); }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how{ background:var(--chalk); }
+  .step-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:2rem;
+  }
+  .step{
+    background:var(--paper);
+    border-radius:8px;
+    padding:1.8rem 1.6rem;
+    border-top:4px solid var(--turf);
+  }
+  .step .num{
+    font-family:'Space Mono', monospace;
+    color:var(--gold);
+    font-weight:700;
+    font-size:0.85rem;
+    letter-spacing:0.1em;
+    margin-bottom:0.6rem;
+    display:block;
+  }
+  .step h3{ font-size:1.15rem; color:var(--pitch); margin-bottom:0.5rem; text-transform:none; font-family:'Inter',sans-serif; font-weight:600; }
+  .step p{ font-size:0.92rem; color:#4a5950; }
+
+  .safety{
+    margin-top:2.5rem;
+    background:var(--pitch);
+    color:var(--chalk);
+    border-radius:8px;
+    padding:1.6rem 1.8rem;
+    display:flex;
+    gap:1rem;
+    align-items:flex-start;
+  }
+  .safety .icon{
+    font-family:'Anton', sans-serif;
+    font-size:1.6rem;
+    color:var(--turf);
+    flex-shrink:0;
+    line-height:1;
+  }
+  .safety p{ font-size:0.92rem; opacity:0.92; }
+  .safety strong{ color:var(--gold); }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:linear-gradient(160deg, var(--pitch) 0%, var(--pitch-deep) 100%);
+    color:var(--chalk);
+    text-align:center;
+  }
+  .contact .section-head{ margin:0 auto 2rem; text-align:center; }
+  .contact .section-head h2{ color:var(--paper); }
+  .contact .section-head p{ color:#cfe8da; margin:0 auto; }
+  .contact .eyebrow{ color:var(--turf); }
+  .contact .email-card{
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    gap:1rem;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:8px;
+    padding:2rem 2.5rem;
+  }
+  .contact .email-card .label{
+    font-family:'Space Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.2em;
+    color:var(--turf);
+    text-transform:uppercase;
+  }
+  .contact .email-card .email{
+    font-family:'Space Mono', monospace;
+    font-size:1.15rem;
+    color:var(--gold);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--pitch-deep);
+    color:#9bb3a8;
+    text-align:center;
+    padding:2.2rem 6%;
+    font-size:0.8rem;
+  }
+  footer a{ color:var(--turf); }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.visible{ opacity:1; transform:translateY(0); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    .hero{ grid-template-columns:1fr; padding-top:3rem; }
+    .stub-wrap{ order:-1; }
+    nav .links{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand"> FIFA WORLD CUP <span>26</span> · TICKET</div>
+  <div class="links">
+    <a href="#matches">Matches</a>
+    <a href="#how">How it works</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">FAN RESALE TICKET· FIFA WORLD CUP 26™</span>
+    <h1>Hand your seat to the <em>next fan</em> in line.</h1>
+    <p>Tickets transferred through FIFA's own official resale platform — verified, tied to your FIFA ID, and scannable straight from the FIFA app. No middlemen, no gambling on a stranger's word.</p>
+    <div class="btn-row">
+      <a href="#matches" class="btn btn-primary">See available matches</a>
+      <a href="#how" class="btn btn-ghost">How transfers work</a>
+    </div>
+  </div>
+
+  <div class="stub-wrap">
+    <div class="stub">
+      <div class="stub-main">
+        <div class="stamp">FOR RESALE</div>
+        <div class="title">FIFA World Cup 26™</div>
+        <div class="stub-row"><span>Match</span><span>Group Stage</span></div>
+        <div class="stub-row"><span>Venue</span><span>TBD</span></div>
+        <div class="stub-row"><span>Category</span><span>—</span></div>
+        <div class="stub-row"><span>Transfer via</span><span>FIFA Platform</span></div>
+      </div>
+      <div class="stub-perf"><div class="barcode"></div></div>
+    </div>
+  </div>
+</header>
+
+<section class="matches" id="matches">
+  <div class="section-head reveal">
+    <span class="eyebrow mono">AVAILABLE NOW</span>
+    <h2>What's up for transfer</h2>
+    <p>A snapshot of seats currently available. Email us for exact dates, sections, and the current asking price — availability changes quickly.</p>
+  </div>
+
+  <div class="match-grid">
+    <div class="match-card reveal">
+      <div class="stage">Group Stage · Match 14</div>
+      <div class="body">
+        <h3>NRG Stadium</h3>
+        <div class="venue">Houston, USA</div>
+        <div class="meta">
+          <span class="category mono">Germany vs Curacao</span>
+          <a class="ask" href="mailto:jane7878787878@gmail.com?subject=World%20Cup%202026%20Ticket%20Inquiry%20-%20MetLife%20Stadium">Ask for price</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="match-card reveal">
+      <div class="stage">Group Stage · Match 14</div>
+      <div class="body">
+        <h3>AT&t Stadium</h3>
+        <div class="venue">Arlington, USA</div>
+        <div class="meta">
+          <span class="category mono">Netherlands vs Japan</span>
+          <a class="ask" href="mailto:jane7878787878@gmail.com?subject=World%20Cup%202026%20Ticket%20Inquiry%20-%20Estadio%20Azteca">Ask for price</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="match-card reveal">
+      <div class="stage">Group Stage · Match 14</div>
+      <div class="body">
+        <h3>Metlife Stadium</h3>
+        <div class="venue">East Rutherford, USA</div>
+        <div class="meta">
+          <span class="category mono">France vs Senegal</span>
+          <a class="ask" href="mailto:jane7878787878@gmail.com?subject=World%20Cup%202026%20Ticket%20Inquiry%20-%20BC%20Place">Ask for price</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="section-head reveal">
+    <span class="eyebrow mono">THE PROCESS</span>
+    <h2>How the handoff works</h2>
+    <p>Every transfer happens through FIFA's official resale platform here— the only way an official World Cup ticket can change hands without being voided at the gate.</p>
+  </div>
+
+  <div class="step-grid">
+    <div class="step reveal">
+      <span class="num">STEP 01</span>
+      <h3>Tell us which match</h3>
+      <p>Email the match, city, and date you're after. We'll confirm the seat is still available and share the asking price.</p>
+    </div>
+    <div class="step reveal">
+      <span class="num">STEP 02</span>
+      <h3>We list it on FIFA's platform</h3>
+      <p>The ticket is transferred through FIFA's official Ticket Resale Platform, where it gets re-issued to your FIFA ID.</p>
+    </div>
+    <div class="step reveal">
+      <span class="num">STEP 03</span>
+      <h3>It lands in your FIFA app</h3>
+      <p>Once the transfer completes, your ticket appears in your own FIFA account — ready to scan on matchday.</p>
+    </div>
+  </div>
+
+  <div class="safety reveal">
+    <span class="icon">!</span>
+    <p><strong>A note on payment:</strong> Once your payment has been successfully confirmed, your ticket will be transferred and delivered to you promptly. We ensure a secure and transparent process so you can receive your ticket with confidence and peace of mind.
+</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-head reveal">
+    <span class="eyebrow mono">GET IN TOUCH</span>
+    <h2>Tell us what you're after</h2>
+    <p>Send the match, city, and date — we'll reply with availability and walk you through the FIFA resale transfer step by step.</p>
+  </div>
+  <a class="email-card reveal" href="mailto:jane7878787878@gmail.com?subject=World%20Cup%202026%20Ticket%20Inquiry">
+    <span class="label">Email</span>
+    <span class="email">jane7878787878@gmail.com</span>
+  </a>
+</section>
+
+<footer>
+  Independent fan resale ticket listing for the FIFA World Cup 26™. affiliated with, endorsed by, or operated by FIFA.<br>
+  All ticket transfers here take place through FIFA's Validation official Ticket Resale Platform.
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
